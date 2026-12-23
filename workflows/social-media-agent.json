@@ -1,0 +1,3580 @@
+{
+  "name": "Social Media Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "7d618d74-17d2-4253-b801-1603ce673aec",
+      "name": "Hourly Posting Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "action",
+              "value": "generate",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "source",
+              "value": "schedule",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "topic",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "81f1c04f-23f7-4d07-bdfc-3909e7a40812",
+      "name": "Scheduled Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "generate"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "generate"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "approve"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "approve"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "reject"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "reject"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "edit"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "edit"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "edit_help"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "edit_help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "or",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "connect"
+                  },
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "refresh"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "connect_or_refresh"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "toggle_platform"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "toggle_platform"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "toggle_global"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "toggle_global"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "toggle_auto_reply"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "toggle_auto_reply"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "disconnect"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "disconnect"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "319043db-225c-4854-a1ef-ecfda420ec0f",
+      "name": "Route Action",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        1264
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "workspace_controls",
+        "limit": 1,
+        "filterType": "none"
+      },
+      "id": "f79b80aa-8d36-4959-a700-ea4826cbfced",
+      "name": "Get Workspace Controls",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        240
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Route Action\").item.json.source !== \"schedule\" || ($json.posting_hours || []).includes($now.hour) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "4ec22a34-dac3-4e7c-9ac1-99ab5629c83b",
+      "name": "Within Posting Schedule?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        896,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "social_accounts",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "connected"
+            }
+          ]
+        }
+      },
+      "id": "891a7dfc-bff6-4402-b892-bb169a153b73",
+      "name": "Get Connected Accounts",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        240
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write one {{ $json.platform }} post for our brand.\nTopic: {{ $('Route Action').first().json.topic || 'a timely, useful update for our audience' }}\nTone: {{ $('Get Workspace Controls').first().json.tone || 'friendly and professional' }}\nMedia rules: {{ $('Get Workspace Controls').first().json.media_rules || 'none' }}\nPlatform rules: X max 280 characters; LinkedIn professional, up to 1300 characters; Facebook conversational; Instagram caption with a few hashtags.\nReturn only the final post text, nothing else.",
+        "batching": {}
+      },
+      "id": "4cfa24c7-c653-4aed-94ab-36d4752748d2",
+      "name": "Draft Platform Post",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1344,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "3ac550bb-bf61-46c4-a8f4-d476b142f1f8",
+      "name": "Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1424,
+        464
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "iHK9PBhDbGT1nBm7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "topic",
+              "value": "={{ $('Route Action').first().json.topic || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "b2",
+              "name": "platform",
+              "value": "={{ $('Get Connected Accounts').item.json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "b3",
+              "name": "content",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "b4",
+              "name": "media_url",
+              "value": "={{ $('Route Action').first().json.media_url || $('Get Workspace Controls').first().json.default_media_url || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "b5",
+              "name": "status",
+              "value": "pending_review",
+              "type": "string"
+            },
+            {
+              "id": "b6",
+              "name": "auto_post_snapshot",
+              "value": "={{ {\n  global_auto_post_enabled: $('Get Workspace Controls').first().json.global_auto_post_enabled === true,\n  platform_auto_post_enabled: $('Get Connected Accounts').item.json.auto_post_enabled === true,\n  account_id: $('Get Connected Accounts').item.json.id,\n  account_handle: $('Get Connected Accounts').item.json.account_handle,\n  will_autopublish: $('Get Workspace Controls').first().json.global_auto_post_enabled === true && $('Get Connected Accounts').item.json.auto_post_enabled === true,\n  source: $('Route Action').first().json.source,\n  snapshot_at: $now.toISO()\n} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9d029601-6dc8-4af8-aff5-3632db477920",
+      "name": "Build Draft Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1696,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "posts",
+        "dataToSend": "autoMapInputData"
+      },
+      "id": "426c0dda-c2e9-46d1-b7fc-716cd3213623",
+      "name": "Save Draft",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        240
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.auto_post_snapshot.will_autopublish }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "8f2663e0-61b5-4fb6-a550-d8e9f53491db",
+      "name": "Auto-Post ON?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2144,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r1",
+              "name": "post_id",
+              "value": "={{ String($json.id) }}",
+              "type": "string"
+            },
+            {
+              "id": "r2",
+              "name": "platform",
+              "value": "={{ $json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "r3",
+              "name": "content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "r4",
+              "name": "media_url",
+              "value": "={{ $json.media_url || \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "79b1b823-45ef-40de-aa95-6edbf7b4e7cb",
+      "name": "Publish Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2368,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "social_accounts",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "platform",
+              "condition": "eq",
+              "keyValue": "={{ $json.platform }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "connected"
+            }
+          ]
+        }
+      },
+      "id": "6ee31bfa-2bf3-4ab6-82d6-9075463b411d",
+      "name": "Load Connected Account",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2592,
+        240
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "i1",
+              "name": "post_id",
+              "value": "={{ $('Publish Request').item.json.post_id }}",
+              "type": "string"
+            },
+            {
+              "id": "i2",
+              "name": "platform",
+              "value": "={{ $('Publish Request').item.json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "i3",
+              "name": "content",
+              "value": "={{ $('Publish Request').item.json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "i4",
+              "name": "media_url",
+              "value": "={{ $('Publish Request').item.json.media_url }}",
+              "type": "string"
+            },
+            {
+              "id": "i5",
+              "name": "access_token",
+              "value": "={{ $json.access_token }}",
+              "type": "string"
+            },
+            {
+              "id": "i6",
+              "name": "external_id",
+              "value": "={{ $json.external_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "25acc32d-8693-4c22-b0ab-979feae11b1f",
+      "name": "Build Publish Item",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2880,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "x"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "x"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "linkedin"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "linkedin"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "facebook"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "facebook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "instagram"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "instagram"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dcf4b17f-9b87-42a8-b956-bea1109590bf",
+      "name": "Route Platform",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        3168,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.x.com/2/tweets",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.content }) }}",
+        "options": {}
+      },
+      "id": "9dbb7412-3caf-45dc-9e9c-c5205e8dbd37",
+      "name": "Publish To X",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "o1",
+              "name": "post_id",
+              "value": "={{ $('Build Publish Item').item.json.post_id }}",
+              "type": "string"
+            },
+            {
+              "id": "o2",
+              "name": "platform",
+              "value": "={{ $('Build Publish Item').item.json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "o3",
+              "name": "status",
+              "value": "={{ $json.error ? \"failed\" : \"published\" }}",
+              "type": "string"
+            },
+            {
+              "id": "o4",
+              "name": "external_post_id",
+              "value": "={{ $json.data?.id || $json.id || \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "o5",
+              "name": "result",
+              "value": "={{ $json.error ? { ok: false, error: JSON.stringify($json.error).slice(0, 500), at: $now.toISO() } : { ok: true, response: $json, at: $now.toISO() } }}",
+              "type": "object"
+            },
+            {
+              "id": "o6",
+              "name": "published_at",
+              "value": "={{ $json.error ? null : $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c345adcf-db96-436f-b756-49d8b2c861d6",
+      "name": "Record Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3840,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "posts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.post_id }}"
+            }
+          ]
+        },
+        "dataToSend": "autoMapInputData",
+        "inputsToIgnore": "post_id,platform"
+      },
+      "id": "60e287bd-8dcb-45a6-aa59-0cbd98cba204",
+      "name": "Update Post Result",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4064,
+        240
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "n1",
+              "name": "type",
+              "value": "={{ $('Record Result').item.json.status === 'published' ? 'publish_success' : 'publish_failed' }}",
+              "type": "string"
+            },
+            {
+              "id": "n2",
+              "name": "post_id",
+              "value": "={{ $('Record Result').item.json.post_id }}",
+              "type": "string"
+            },
+            {
+              "id": "n3",
+              "name": "message",
+              "value": "=Post #{{ $('Record Result').item.json.post_id }} on {{ $('Record Result').item.json.platform }}: {{ $('Record Result').item.json.status }}\n{{ $('Record Result').item.json.status === 'published' ? 'Published ID: ' + $('Record Result').item.json.external_post_id : 'Error: ' + $('Record Result').item.json.result.error }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c58e4f7f-d878-44aa-b9b9-4dda66f21660",
+      "name": "Build Publish Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4288,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "dashboard_notifications",
+        "dataToSend": "autoMapInputData"
+      },
+      "id": "5105328f-3f92-4202-83eb-5c20aee9942a",
+      "name": "Notify Dashboard",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4512,
+        1120
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "7342522325",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "17f3cb37-38a1-4a16-8086-77f83c5db846",
+      "name": "Notify Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        4736,
+        1120
+      ],
+      "webhookId": "5c41897d-6e77-4087-830f-05637e8a4458",
+      "credentials": {
+        "telegramApi": {
+          "id": "eiYsSE6CIepEmi2g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/v2/ugcPosts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  author: $json.external_id,\n  lifecycleState: 'PUBLISHED',\n  specificContent: { 'com.linkedin.ugc.ShareContent': { shareCommentary: { text: $json.content }, shareMediaCategory: 'NONE' } },\n  visibility: { 'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC' }\n}) }}",
+        "options": {}
+      },
+      "id": "cbea0417-d134-48d8-af75-022513cd5b73",
+      "name": "Publish To LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        192
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.external_id }}/{{ $json.media_url ? 'photos' : 'feed' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.media_url ? { url: $json.media_url, caption: $json.content } : { message: $json.content }) }}",
+        "options": {}
+      },
+      "id": "cc2483ae-e0d0-4e99-a723-7fe463afdac4",
+      "name": "Publish To Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        384
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.external_id }}/media",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ image_url: $json.media_url, caption: $json.content }) }}",
+        "options": {}
+      },
+      "id": "d4d29ee7-2552-4e1a-a670-82b0835936f0",
+      "name": "Create Instagram Media",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3392,
+        576
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $('Build Publish Item').item.json.external_id }}/media_publish",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Build Publish Item').item.json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ creation_id: $json.id }) }}",
+        "options": {}
+      },
+      "id": "96e7da98-1be5-4e29-b827-9bfc03e570c1",
+      "name": "Publish To Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        576
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "type",
+              "value": "approval_required",
+              "type": "string"
+            },
+            {
+              "id": "p2",
+              "name": "post_id",
+              "value": "={{ String($json.id) }}",
+              "type": "string"
+            },
+            {
+              "id": "p3",
+              "name": "message",
+              "value": "=Pending review #{{ $json.id }} for {{ $json.platform }} (auto-post is OFF)\n\n{{ $json.content }}\n\nApprove, Edit (/edit {{ $json.id }} new text) or Reject.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "be89600d-dc8c-4605-8d69-e08268518a11",
+      "name": "Build Approval Preview",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        2368,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "dashboard_notifications",
+        "dataToSend": "autoMapInputData"
+      },
+      "id": "1073bbf9-f536-4017-a2ce-34120c185597",
+      "name": "Show Preview On Dashboard",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2592,
+        560
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "7342522325",
+        "text": "={{ $json.message }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Approve",
+                    "additionalFields": {
+                      "callback_data": "=approve:{{ $json.post_id }}"
+                    }
+                  },
+                  {
+                    "text": "Edit",
+                    "additionalFields": {
+                      "callback_data": "=edit:{{ $json.post_id }}"
+                    }
+                  },
+                  {
+                    "text": "Reject",
+                    "additionalFields": {
+                      "callback_data": "=reject:{{ $json.post_id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "1ae4d45a-4b31-4dfe-b70b-ecaff5d33540",
+      "name": "Send Approval Preview",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "position": [
+        2880,
+        560
+      ],
+      "webhookId": "4360eb70-e6e2-4d68-bb24-9a69f922ace2",
+      "credentials": {
+        "telegramApi": {
+          "id": "eiYsSE6CIepEmi2g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "get",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "posts",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $json.post_id }}"
+            }
+          ]
+        }
+      },
+      "id": "6289125b-50cd-45e4-9a9b-237184534ff1",
+      "name": "Get Post",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        720
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "pending_review"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b088d264-8713-45a3-8966-9b0d9da115b8",
+      "name": "Still Pending Review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2144,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "x1",
+              "name": "type",
+              "value": "action",
+              "type": "string"
+            },
+            {
+              "id": "x2",
+              "name": "post_id",
+              "value": "={{ String($json.id) }}",
+              "type": "string"
+            },
+            {
+              "id": "x3",
+              "name": "message",
+              "value": "=Draft #{{ $json.id }} cannot be approved: its status is {{ $json.status }}.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7818be2b-b8ed-4d34-815b-9c607ae06d96",
+      "name": "Build Not Pending Note",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4288,
+        752
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "posts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.post_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "rejected"
+            }
+          ]
+        }
+      },
+      "id": "0fb53c6e-481f-4dc4-ae00-8da73ee4a4e4",
+      "name": "Reject Draft",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        896
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "type",
+              "value": "action",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "post_id",
+              "value": "={{ $('Route Action').item.json.post_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "message",
+              "value": "=Done: {{ $('Route Action').item.json.action }} {{ $('Route Action').item.json.platform || ('draft #' + $('Route Action').item.json.post_id) }} (via {{ $('Route Action').item.json.source }})",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d6c8e327-d530-4d62-908d-21fca516642b",
+      "name": "Build Action Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        992
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "posts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.post_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "content",
+              "fieldValue": "={{ $json.content }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "pending_review"
+            }
+          ]
+        }
+      },
+      "id": "debef545-4457-4640-84e1-5037787c9f75",
+      "name": "Edit Draft",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1088
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "h1",
+              "name": "type",
+              "value": "action",
+              "type": "string"
+            },
+            {
+              "id": "h2",
+              "name": "post_id",
+              "value": "={{ $json.post_id }}",
+              "type": "string"
+            },
+            {
+              "id": "h3",
+              "name": "message",
+              "value": "=To edit draft #{{ $json.post_id }}, send: /edit {{ $json.post_id }} your new text  (or edit it on the dashboard).",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "798b6872-55ad-4d77-bef5-406df8b603c5",
+      "name": "Build Edit Help Note",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4288,
+        1232
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "social_accounts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "platform",
+              "condition": "eq",
+              "keyValue": "={{ $json.platform }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "access_token",
+              "fieldValue": "={{ $json.access_token }}"
+            },
+            {
+              "fieldId": "refresh_token",
+              "fieldValue": "={{ $json.refresh_token }}"
+            },
+            {
+              "fieldId": "token_expires_at",
+              "fieldValue": "={{ $json.token_expires_at }}"
+            },
+            {
+              "fieldId": "external_id",
+              "fieldValue": "={{ $json.external_id }}"
+            },
+            {
+              "fieldId": "account_handle",
+              "fieldValue": "={{ $json.account_handle }}"
+            },
+            {
+              "fieldId": "status",
+              "fieldValue": "connected"
+            }
+          ]
+        }
+      },
+      "id": "cafe8838-4d73-4750-a80a-74a3baab69c1",
+      "name": "Connect Or Refresh Account",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1376
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "social_accounts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "platform",
+              "condition": "eq",
+              "keyValue": "={{ $json.platform }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "auto_post_enabled",
+              "fieldValue": "={{ $json.enabled }}"
+            }
+          ]
+        }
+      },
+      "id": "fa5ecf3e-57ee-4d43-be8d-250a01c10119",
+      "name": "Toggle Platform Auto-Post",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1568
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "workspace_controls",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "1"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "global_auto_post_enabled",
+              "fieldValue": "={{ $json.enabled }}"
+            }
+          ]
+        }
+      },
+      "id": "dbd5d562-f071-4d07-a2d4-f73bc7f6e5e4",
+      "name": "Toggle Global Auto-Post",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1760
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "workspace_controls",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "1"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "auto_reply_enabled",
+              "fieldValue": "={{ $json.enabled }}"
+            }
+          ]
+        }
+      },
+      "id": "46930bbf-8894-41ba-adf9-59cc48e6b9d2",
+      "name": "Toggle Auto-Reply",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1952
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "update",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "social_accounts",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "platform",
+              "condition": "eq",
+              "keyValue": "={{ $json.platform }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "disconnected"
+            },
+            {
+              "fieldId": "auto_post_enabled",
+              "fieldValue": "false"
+            }
+          ]
+        }
+      },
+      "id": "714b320f-3055-449a-b1d1-923816015764",
+      "name": "Disconnect Account",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        2144
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "social-agent-dashboard",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "183e5d4d-c851-4f15-bd05-94afb663e0b1",
+      "name": "Dashboard Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        1392
+      ],
+      "webhookId": "89147766-a7f0-4be9-99bf-a5342495a133",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tCEmNlJQOlXSqaLL",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1",
+              "name": "action",
+              "value": "={{ $json.body.action ?? \"ignore\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d2",
+              "name": "source",
+              "value": "dashboard",
+              "type": "string"
+            },
+            {
+              "id": "d3",
+              "name": "topic",
+              "value": "={{ $json.body.topic ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d4",
+              "name": "post_id",
+              "value": "={{ String($json.body.post_id ?? \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "d5",
+              "name": "content",
+              "value": "={{ $json.body.content ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d6",
+              "name": "platform",
+              "value": "={{ $json.body.platform ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d7",
+              "name": "enabled",
+              "value": "={{ $json.body.enabled === true || $json.body.enabled === \"true\" }}",
+              "type": "boolean"
+            },
+            {
+              "id": "d8",
+              "name": "access_token",
+              "value": "={{ $json.body.access_token ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d9",
+              "name": "refresh_token",
+              "value": "={{ $json.body.refresh_token ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d10",
+              "name": "token_expires_at",
+              "value": "={{ $json.body.token_expires_at ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d11",
+              "name": "external_id",
+              "value": "={{ $json.body.external_id ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d12",
+              "name": "account_handle",
+              "value": "={{ $json.body.account_handle ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "d13",
+              "name": "media_url",
+              "value": "={{ $json.body.media_url ?? \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fcc815ef-20e4-43b6-aeb8-7e41e681ae50",
+      "name": "Normalize Dashboard Request",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {
+          "download": "={{ true }}",
+          "imageSize": "large",
+          "chatIds": "7342522325"
+        }
+      },
+      "id": "77ef1b96-8758-4212-b30f-c32cae1d86ce",
+      "name": "Telegram Bot Update",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        1584
+      ],
+      "webhookId": "f684d26e-7286-4034-a4b9-f8b6312d1211",
+      "credentials": {
+        "telegramApi": {
+          "id": "eiYsSE6CIepEmi2g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const u = $json;\nlet action = 'ignore';\nlet post_id = '';\nlet content = '';\nlet topic = '';\nif (u.callback_query) {\n  const p = String(u.callback_query.data || '').split(':');\n  action = p[0] === 'edit' ? 'edit_help' : p[0];\n  post_id = p[1] || '';\n} else if (u.message && u.message.text) {\n  const text = u.message.text.trim();\n  if (text.startsWith('/')) {\n    const sp = text.indexOf(' ');\n    const cmd = (sp < 0 ? text.slice(1) : text.slice(1, sp)).split('@')[0].toLowerCase();\n    const rest = sp < 0 ? '' : text.slice(sp + 1).trim();\n    if (cmd === 'post') {\n      action = 'generate';\n      topic = rest;\n    } else if (['approve', 'reject', 'edit'].includes(cmd)) {\n      const id = rest.split(' ')[0];\n      if (id) {\n        action = cmd;\n        post_id = id;\n        content = rest.slice(id.length).trim();\n      }\n    }\n  }\n}\nreturn { json: { action, source: 'telegram', post_id, content, topic, platform: '', enabled: false, access_token: '', refresh_token: '', token_expires_at: '', external_id: '', account_handle: '', media_url: '' } };"
+      },
+      "id": "36cfdf27-f018-489f-98bf-929db5662b3c",
+      "name": "Parse Telegram Command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        1584
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 12
+            }
+          ]
+        }
+      },
+      "id": "2319218d-d2f2-4ffa-9f10-36b9bee32165",
+      "name": "Token Health Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        3616,
+        2336
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "social_accounts",
+        "returnAll": true,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "neq",
+              "keyValue": "disconnected"
+            }
+          ]
+        }
+      },
+      "id": "c55236f2-d5c5-438d-b8bb-5dd1931d9d63",
+      "name": "Get Non-Disconnected Accounts",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        3840,
+        2336
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.status }}",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "rightValue": "connected"
+            },
+            {
+              "leftValue": "={{ $json.token_expires_at ? new Date($json.token_expires_at).getTime() < $now.plus({ days: 7 }).toMillis() : false }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b438d742-20e4-4661-91ac-91257405cf42",
+      "name": "Expiring Or Revoked",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        4064,
+        2336
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "t1",
+              "name": "type",
+              "value": "token_alert",
+              "type": "string"
+            },
+            {
+              "id": "t2",
+              "name": "post_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "t3",
+              "name": "message",
+              "value": "=ALERT: {{ $json.platform }} account {{ $json.account_handle }} — {{ $json.status !== 'connected' ? 'status is ' + $json.status + ', reconnect it from the dashboard' : 'token expires ' + $json.token_expires_at + ', refresh it from the dashboard' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "92e5ca92-b95d-438c-9bbc-31a9a9bb5fe0",
+      "name": "Build Token Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4288,
+        2336
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "social-agent-comments",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "1ada199a-0e75-443a-9471-bae86472177a",
+      "name": "Incoming Comment",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        1120,
+        1872
+      ],
+      "webhookId": "70a2486e-5445-4692-a169-bb0d227635b7",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tCEmNlJQOlXSqaLL",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "platform",
+              "value": "={{ String($json.body.platform ?? \"\").toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "post_ref",
+              "value": "={{ String($json.body.post_id ?? \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "c3",
+              "name": "comment_id",
+              "value": "={{ String($json.body.comment_id ?? \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "c4",
+              "name": "author_id",
+              "value": "={{ String($json.body.author_id ?? \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "c5",
+              "name": "author_handle",
+              "value": "={{ String($json.body.author_handle ?? \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "c6",
+              "name": "text",
+              "value": "={{ $json.body.text ?? \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "376bb7ea-3301-46c9-b02f-23b00f919a4e",
+      "name": "Normalize Comment",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1408,
+        1872
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "posts",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "external_post_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.post_ref }}"
+            },
+            {
+              "keyName": "platform",
+              "condition": "eq",
+              "keyValue": "={{ $json.platform }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "published"
+            }
+          ]
+        }
+      },
+      "id": "7b7abb8d-edbc-4b30-b558-ecd952446b0f",
+      "name": "Find Our Published Post",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        1872
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "social_accounts",
+        "limit": 1,
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "platform",
+              "condition": "eq",
+              "keyValue": "={{ $('Normalize Comment').item.json.platform }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "connected"
+            }
+          ]
+        }
+      },
+      "id": "23eec622-98af-4591-99b3-a90929db4b78",
+      "name": "Get Platform Account",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        1872
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $('Normalize Comment').item.json.author_id !== String($json.external_id) && $('Normalize Comment').item.json.author_handle.toLowerCase() !== String($json.account_handle).toLowerCase() }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "9540817f-481d-446c-8b89-035360365c95",
+      "name": "Not Our Own Comment?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2144,
+        1872
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "operation": "getAll",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "workspace_controls",
+        "limit": 1,
+        "filterType": "none"
+      },
+      "id": "cb46f3bf-7d7b-44c0-afdb-d86a0d6b1f09",
+      "name": "Get Reply Controls",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        1872
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.auto_reply_enabled }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "c46afad2-ca6d-42ef-8f55-0684a296fa1d",
+      "name": "Auto-Reply ON?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2592,
+        1872
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Reply to this {{ $('Normalize Comment').item.json.platform }} comment on our post.\nComment from @{{ $('Normalize Comment').item.json.author_handle }}: \"{{ $('Normalize Comment').item.json.text }}\"\nTone: {{ $('Get Reply Controls').first().json.tone || 'friendly and professional' }}\nKeep it short (max 240 characters), helpful, and never promise anything we cannot verify. Return only the reply text.",
+        "batching": {}
+      },
+      "id": "1cf05d26-988d-4f7e-a77f-dff34cb8c626",
+      "name": "Draft Comment Reply",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        2816,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "77ed2953-89a9-4d71-a834-2a856f07aec3",
+      "name": "Gemini Reply Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2896,
+        1904
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "iHK9PBhDbGT1nBm7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "y1",
+              "name": "platform",
+              "value": "={{ $('Normalize Comment').item.json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "y2",
+              "name": "comment_id",
+              "value": "={{ $('Normalize Comment').item.json.comment_id }}",
+              "type": "string"
+            },
+            {
+              "id": "y3",
+              "name": "post_ref",
+              "value": "={{ $('Normalize Comment').item.json.post_ref }}",
+              "type": "string"
+            },
+            {
+              "id": "y4",
+              "name": "reply_text",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "y5",
+              "name": "access_token",
+              "value": "={{ $('Get Platform Account').item.json.access_token }}",
+              "type": "string"
+            },
+            {
+              "id": "y6",
+              "name": "actor_id",
+              "value": "={{ $('Get Platform Account').item.json.external_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1c453dd7-4c3c-4030-88c8-fa6c8c6c9bfa",
+      "name": "Build Reply Item",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3168,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "x"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "x"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "linkedin"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "linkedin"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "facebook"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "facebook"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.platform }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "instagram"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "instagram"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "866d234a-823a-4f37-91f5-586915301174",
+      "name": "Route Reply Platform",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        3392,
+        1648
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.x.com/2/tweets",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.reply_text, reply: { in_reply_to_tweet_id: $json.comment_id } }) }}",
+        "options": {}
+      },
+      "id": "c4050c2d-cf77-440b-b6ff-7893d62e08dc",
+      "name": "Reply On X",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        1392
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "l1",
+              "name": "platform",
+              "value": "={{ $('Normalize Comment').item.json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "l2",
+              "name": "external_post_id",
+              "value": "={{ $('Normalize Comment').item.json.post_ref }}",
+              "type": "string"
+            },
+            {
+              "id": "l3",
+              "name": "comment_id",
+              "value": "={{ $('Normalize Comment').item.json.comment_id }}",
+              "type": "string"
+            },
+            {
+              "id": "l4",
+              "name": "author_id",
+              "value": "={{ $('Normalize Comment').item.json.author_id }}",
+              "type": "string"
+            },
+            {
+              "id": "l5",
+              "name": "author_handle",
+              "value": "={{ $('Normalize Comment').item.json.author_handle }}",
+              "type": "string"
+            },
+            {
+              "id": "l6",
+              "name": "comment_text",
+              "value": "={{ $('Normalize Comment').item.json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "l7",
+              "name": "reply_text",
+              "value": "={{ $('Build Reply Item').item.json.reply_text }}",
+              "type": "string"
+            },
+            {
+              "id": "l8",
+              "name": "status",
+              "value": "={{ $json.error ? \"failed\" : \"replied\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4188a885-acb9-4aa7-b8bd-5c5ccf7c6707",
+      "name": "Build Replied Log",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3840,
+        1680
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "projectRef": "kahlvjgtxkyxrfzmevpv",
+        "tableId": "comment_log",
+        "dataToSend": "autoMapInputData"
+      },
+      "id": "a9b87ea5-a186-40bc-863f-d11cc0cb8485",
+      "name": "Save Comment Log",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4064,
+        1904
+      ],
+      "credentials": {
+        "supabaseOAuth2Api": {
+          "id": "bg4QlYdNtQzlX9Ib",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "k1",
+              "name": "type",
+              "value": "={{ $json.status === \"pending_review\" ? \"comment_review\" : \"comment_reply\" }}",
+              "type": "string"
+            },
+            {
+              "id": "k2",
+              "name": "post_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "k3",
+              "name": "message",
+              "value": "=Comment on {{ $json.platform }} from @{{ $json.author_handle }}: \"{{ $json.comment_text }}\"\nStatus: {{ $json.status }}{{ $json.reply_text ? ' — reply: ' + $json.reply_text : ' — queued for your review' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "41a21263-7676-4403-a046-4bbaed32d47e",
+      "name": "Build Comment Notification",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        4288,
+        1904
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.linkedin.com/v2/socialActions/{{ encodeURIComponent($json.post_ref) }}/comments",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            },
+            {
+              "name": "X-Restli-Protocol-Version",
+              "value": "2.0.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ actor: $json.actor_id, message: { text: $json.reply_text }, parentComment: $json.comment_id }) }}",
+        "options": {}
+      },
+      "id": "55716306-952c-4335-acaa-b03fca6eb42a",
+      "name": "Reply On LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        1584
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.comment_id }}/comments",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.reply_text }) }}",
+        "options": {}
+      },
+      "id": "50cd45cf-3334-4822-9ea5-269a20ac02d9",
+      "name": "Reply On Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        1776
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v19.0/{{ $json.comment_id }}/replies",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.reply_text }) }}",
+        "options": {}
+      },
+      "id": "c6ea17e9-33e0-453e-a663-7d79c1457f2c",
+      "name": "Reply On Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3616,
+        1968
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "q1",
+              "name": "platform",
+              "value": "={{ $('Normalize Comment').item.json.platform }}",
+              "type": "string"
+            },
+            {
+              "id": "q2",
+              "name": "external_post_id",
+              "value": "={{ $('Normalize Comment').item.json.post_ref }}",
+              "type": "string"
+            },
+            {
+              "id": "q3",
+              "name": "comment_id",
+              "value": "={{ $('Normalize Comment').item.json.comment_id }}",
+              "type": "string"
+            },
+            {
+              "id": "q4",
+              "name": "author_id",
+              "value": "={{ $('Normalize Comment').item.json.author_id }}",
+              "type": "string"
+            },
+            {
+              "id": "q5",
+              "name": "author_handle",
+              "value": "={{ $('Normalize Comment').item.json.author_handle }}",
+              "type": "string"
+            },
+            {
+              "id": "q6",
+              "name": "comment_text",
+              "value": "={{ $('Normalize Comment').item.json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "q7",
+              "name": "reply_text",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "q8",
+              "name": "status",
+              "value": "pending_review",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "48356f7e-e2cb-4fa7-99d6-dce6622d643c",
+      "name": "Build Queued Log",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3840,
+        2144
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Hourly Posting Check": {
+      "main": [
+        [
+          {
+            "node": "Scheduled Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Request": {
+      "main": [
+        [
+          {
+            "node": "Route Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Action": {
+      "main": [
+        [
+          {
+            "node": "Get Workspace Controls",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Edit Help Note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Connect Or Refresh Account",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Toggle Platform Auto-Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Toggle Global Auto-Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Toggle Auto-Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Disconnect Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Workspace Controls": {
+      "main": [
+        [
+          {
+            "node": "Within Posting Schedule?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Within Posting Schedule?": {
+      "main": [
+        [
+          {
+            "node": "Get Connected Accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Connected Accounts": {
+      "main": [
+        [
+          {
+            "node": "Draft Platform Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Platform Post": {
+      "main": [
+        [
+          {
+            "node": "Build Draft Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Platform Post",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Draft Row": {
+      "main": [
+        [
+          {
+            "node": "Save Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Draft": {
+      "main": [
+        [
+          {
+            "node": "Auto-Post ON?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-Post ON?": {
+      "main": [
+        [
+          {
+            "node": "Publish Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Approval Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Request": {
+      "main": [
+        [
+          {
+            "node": "Load Connected Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Connected Account": {
+      "main": [
+        [
+          {
+            "node": "Build Publish Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Publish Item": {
+      "main": [
+        [
+          {
+            "node": "Route Platform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Platform": {
+      "main": [
+        [
+          {
+            "node": "Publish To X",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Publish To LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Publish To Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Instagram Media",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish To X": {
+      "main": [
+        [
+          {
+            "node": "Record Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Result": {
+      "main": [
+        [
+          {
+            "node": "Update Post Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Post Result": {
+      "main": [
+        [
+          {
+            "node": "Build Publish Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Publish Notification": {
+      "main": [
+        [
+          {
+            "node": "Notify Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Dashboard": {
+      "main": [
+        [
+          {
+            "node": "Notify Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish To LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Record Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish To Facebook": {
+      "main": [
+        [
+          {
+            "node": "Record Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Instagram Media": {
+      "main": [
+        [
+          {
+            "node": "Publish To Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish To Instagram": {
+      "main": [
+        [
+          {
+            "node": "Record Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Approval Preview": {
+      "main": [
+        [
+          {
+            "node": "Show Preview On Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Show Preview On Dashboard": {
+      "main": [
+        [
+          {
+            "node": "Send Approval Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Post": {
+      "main": [
+        [
+          {
+            "node": "Still Pending Review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still Pending Review?": {
+      "main": [
+        [
+          {
+            "node": "Publish Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Not Pending Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Not Pending Note": {
+      "main": [
+        [
+          {
+            "node": "Notify Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject Draft": {
+      "main": [
+        [
+          {
+            "node": "Build Action Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Action Notification": {
+      "main": [
+        [
+          {
+            "node": "Notify Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Draft": {
+      "main": [
+        [
+          {
+            "node": "Build Action Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Edit Help Note": {
+      "main": [
+        [
+          {
+            "node": "Notify Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Connect Or Refresh Account": {
+      "main": [
+        [
+          {
+            "node": "Build Action Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Toggle Platform Auto-Post": {
+      "main": [
+        [
+          {
+            "node": "Build Action Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Toggle Global Auto-Post": {
+      "main": [
+        [
+          {
+            "node": "Build Action Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Toggle Auto-Reply": {
+      "main": [
+        [
+          {
+            "node": "Build Action Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Disconnect Account": {
+      "main": [
+        [
+          {
+            "node": "Build Action Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dashboard Request": {
+      "main": [
+        [
+          {
+            "node": "Normalize Dashboard Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Dashboard Request": {
+      "main": [
+        [
+          {
+            "node": "Route Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Bot Update": {
+      "main": [
+        [
+          {
+            "node": "Parse Telegram Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Telegram Command": {
+      "main": [
+        [
+          {
+            "node": "Route Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Health Check": {
+      "main": [
+        [
+          {
+            "node": "Get Non-Disconnected Accounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Non-Disconnected Accounts": {
+      "main": [
+        [
+          {
+            "node": "Expiring Or Revoked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expiring Or Revoked": {
+      "main": [
+        [
+          {
+            "node": "Build Token Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Token Alert": {
+      "main": [
+        [
+          {
+            "node": "Notify Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Incoming Comment": {
+      "main": [
+        [
+          {
+            "node": "Normalize Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Comment": {
+      "main": [
+        [
+          {
+            "node": "Find Our Published Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Our Published Post": {
+      "main": [
+        [
+          {
+            "node": "Get Platform Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Platform Account": {
+      "main": [
+        [
+          {
+            "node": "Not Our Own Comment?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not Our Own Comment?": {
+      "main": [
+        [
+          {
+            "node": "Get Reply Controls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Reply Controls": {
+      "main": [
+        [
+          {
+            "node": "Auto-Reply ON?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-Reply ON?": {
+      "main": [
+        [
+          {
+            "node": "Draft Comment Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Queued Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Comment Reply": {
+      "main": [
+        [
+          {
+            "node": "Build Reply Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Reply Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Comment Reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Reply Item": {
+      "main": [
+        [
+          {
+            "node": "Route Reply Platform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Reply Platform": {
+      "main": [
+        [
+          {
+            "node": "Reply On X",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply On LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply On Facebook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply On Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply On X": {
+      "main": [
+        [
+          {
+            "node": "Build Replied Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Replied Log": {
+      "main": [
+        [
+          {
+            "node": "Save Comment Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Comment Log": {
+      "main": [
+        [
+          {
+            "node": "Build Comment Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Comment Notification": {
+      "main": [
+        [
+          {
+            "node": "Notify Dashboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply On LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Build Replied Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply On Facebook": {
+      "main": [
+        [
+          {
+            "node": "Build Replied Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply On Instagram": {
+      "main": [
+        [
+          {
+            "node": "Build Replied Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Queued Log": {
+      "main": [
+        [
+          {
+            "node": "Save Comment Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f315c35a-0a59-43cb-a68f-000def510e26",
+  "meta": {
+    "instanceId": "b4d94de37da27c6e214ac2f025261023707397566fcad023117c87726ecb59d8"
+  },
+  "nodeGroups": [],
+  "id": "6oUpiITb2wO72ExS",
+  "tags": []
+}
